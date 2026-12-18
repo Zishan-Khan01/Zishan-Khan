@@ -23,6 +23,6 @@ createServer((req, res) => {
     "X-Content-Type-Options": "nosniff",
   });
   res.end(asset[1]);
-}).listen(port, "127.0.0.1", () =>
+}).listen(port, "0.0.0.0", () =>
   console.log("Relay running at http://127.0.0.1:" + port),
 );
