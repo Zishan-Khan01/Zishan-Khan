@@ -1,3 +1,10 @@
+## Live Demo
+
+[View Dashboard](https://relay-service-dashboard.onrender.com)
+
+> **Note:** The application is deployed on Render's free tier.
+> The first request after inactivity may take approximately
+> 60 seconds while the server starts up.
 # Relay — service usage dashboard
 
 A morning check for an operations lead. Start with the weekly signal, inspect the service behind it, then check the daily chart and service table. This is a fixed October 1–30, 2026 snapshot.
