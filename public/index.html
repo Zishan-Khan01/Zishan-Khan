@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Relay · Service overview</title>
+    <link rel="stylesheet" href="/style.css" />
+    <script type="module" src="/app.js"></script>
+  </head>
+  <body>
+    <header>
+      <div class="wrap bar">
+        <div class="brand">
+          <svg viewBox="0 0 36 36" width="34" aria-hidden="true">
+            <rect width="36" height="36" rx="10" fill="#574be6" />
+            <path
+              d="M7 22l5-10m1 14 8-16m0 13 5-10"
+              stroke="white"
+              stroke-linecap="round"
+              stroke-width="3.8"
+            /></svg
+          >Relay
+        </div>
+        <span class="divider"></span><span class="muted">Operations</span>
+        <button id="quality" disabled>
+          <i></i> Data quality <b id="count"></b>
+        </button>
+      </div>
+    </header>
+    <main class="wrap">
+      <div id="loading" role="status">Loading usage…</div>
+      <div id="dashboard" hidden>
+        <section class="heading">
+          <div>
+            <h1>Service overview</h1>
+            <div id="subtitle" class="muted"></div>
+          </div>
+          <div class="filters">
+            <label class="control"
+              ><span data-icon="layers"></span
+              ><select id="service" aria-label="Filter by service">
+                <option value="">All services</option>
+              </select></label
+            >
+            <button id="range">
+              <span data-icon="calendar"></span><span id="period"></span>⌄
+            </button>
+            <button id="reset" hidden>Reset</button>
+          </div>
+        </section>
+        <section id="cards" aria-label="Key metrics"></section>
+        <section class="middle">
+          <article class="plot">
+            <div class="row">
+              <h2>Daily trend</h2>
+              <div id="tabs"></div>
+            </div>
+            <div
+              id="chart"
+              tabindex="0"
+              role="group"
+              aria-label="Daily chart. Use arrow keys to inspect values."
+            ></div>
+            <div id="foot" class="muted"></div>
+          </article>
+          <article id="insight"></article>
+        </section>
+        <article class="table">
+          <div class="row">
+            <h2>Service breakdown <small id="matches"></small></h2>
+            <label class="control"
+              ><span data-icon="search"></span
+              ><input
+                type="search"
+                id="search"
+                placeholder="Search services"
+                aria-label="Search service rows"
+            /></label>
+          </div>
+          <div class="scroll">
+            <table>
+              <thead>
+                <tr id="columns"></tr>
+              </thead>
+              <tbody></tbody>
+            </table>
+          </div>
+          <p class="muted">
+            Peak p95 is the highest reported daily p95. Weekly change is
+            measured in percentage points (pp).
+          </p>
+        </article>
+      </div>
+    </main>
+    <dialog id="picker">
+      <form id="dates">
+        <h2>Date range</h2>
+        <div class="filters">
+          <button type="button" data-days="7">Last 7 days</button
+          ><button type="button" data-days="14">Last 14 days</button
+          ><button type="button" data-days="30">All dates</button>
+        </div>
+        <label>From<input required id="from" type="date" /></label
+        ><label>Through<input required id="to" type="date" /></label>
+        <div class="row">
+          <button type="button" class="close">Cancel</button
+          ><button class="primary">Apply dates</button>
+        </div>
+      </form>
+    </dialog>
+    <dialog id="notes">
+      <div class="row">
+        <h2>Data quality</h2>
+        <button class="close">Close</button>
+      </div>
+      <p class="muted">Full dataset · Totals include reported values only.</p>
+      <div id="issues"></div>
+    </dialog>
+  </body>
+</html>
